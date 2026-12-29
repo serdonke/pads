@@ -12,6 +12,7 @@ import (
 const usage = `usage:
   pads          human-readable list
   pads --json   machine-readable list
+  pads tray     system tray icon, updates live
 
 exit status of the lists (real pads only): 0 all OK, 1 some limited, 2 none connected
 `
@@ -33,6 +34,11 @@ func main() {
 			os.Exit(3)
 		}
 		os.Exit(exitCode(devices))
+	case "tray":
+		if err := runTray(); err != nil {
+			fmt.Fprintln(os.Stderr, "pads tray:", err)
+			os.Exit(3)
+		}
 	case "-h", "--help", "help":
 		fmt.Print(usage)
 	default:

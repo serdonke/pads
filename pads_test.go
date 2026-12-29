@@ -38,3 +38,21 @@ func TestIsRelevant(t *testing.T) {
 		}
 	}
 }
+
+func TestOverallState(t *testing.T) {
+	good, bad := Device{Kind: KindPad, OK: true}, Device{Kind: KindPad}
+	fake := Device{Kind: KindImpostor, OK: true}
+	for _, c := range []struct {
+		devices []Device
+		want    state
+	}{
+		{nil, stateNone},
+		{[]Device{fake}, stateNone},
+		{[]Device{good, fake}, stateOK},
+		{[]Device{good, bad}, stateWarn},
+	} {
+		if got := overallState(c.devices); got != c.want {
+			t.Errorf("overallState(%v) = %v, want %v", c.devices, got, c.want)
+		}
+	}
+}
