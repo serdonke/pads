@@ -26,3 +26,15 @@ func TestParseUdevTags(t *testing.T) {
 		t.Errorf("got %v", tags)
 	}
 }
+
+func TestIsRelevant(t *testing.T) {
+	for in, want := range map[string]bool{
+		"libudev\x00\xfe\xed\xca\xfeACTION=add\x00SUBSYSTEM=input\x00": true,
+		"libudev\x00\xfe\xed\xca\xfeSUBSYSTEM=usb\x00ACTION=add\x00":   true,
+		"libudev\x00\xfe\xed\xca\xfeACTION=add\x00SUBSYSTEM=block\x00": false,
+	} {
+		if got := isRelevant([]byte(in)); got != want {
+			t.Errorf("isRelevant(%q) = %v", in, got)
+		}
+	}
+}
