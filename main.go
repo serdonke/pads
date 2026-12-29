@@ -4,12 +4,14 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 )
 
 const usage = `usage:
   pads          human-readable list
+  pads --json   machine-readable list
 
 exit status of the lists (real pads only): 0 all OK, 1 some limited, 2 none connected
 `
@@ -23,6 +25,13 @@ func main() {
 	case "":
 		devices := scan()
 		printDevices(devices)
+		os.Exit(exitCode(devices))
+	case "--json":
+		devices := scan()
+		if err := json.NewEncoder(os.Stdout).Encode(devices); err != nil {
+			fmt.Fprintln(os.Stderr, "pads:", err)
+			os.Exit(3)
+		}
 		os.Exit(exitCode(devices))
 	case "-h", "--help", "help":
 		fmt.Print(usage)
