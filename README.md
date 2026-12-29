@@ -16,3 +16,7 @@ Build and install:
     systemctl --user daemon-reload
     systemctl --user enable --now pad-tray
     systemctl --user restart pad-tray    # after a rebuild
+
+## License
+
+MIT, except `gamepad.png`, which is from KDE Breeze (LGPL).
